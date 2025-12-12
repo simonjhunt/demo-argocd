@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/<YOUR_GITHUB_USER>/devops-playground.git
+    repoURL: https://github.com/simonjhunt/demo-argocd.git
     targetRevision: HEAD
     path: argocd
   destination:
@@ -22,7 +22,7 @@ spec:
     - name: infra-loki
       namespace: argocd
       source:
-        repoURL: https://github.com/<YOUR_GITHUB_USER>/devops-playground.git
+        repoURL: https://github.com/simonjhunt/demo-argocd.git
         targetRevision: HEAD
         path: infra/loki
       destination:
@@ -31,7 +31,7 @@ spec:
     - name: infra-prometheus
       namespace: argocd
       source:
-        repoURL: https://github.com/<YOUR_GITHUB_USER>/devops-playground.git
+        repoURL: https://github.com/simonjhunt/demo-argocd.git
         targetRevision: HEAD
         path: infra/prometheus
       destination:
@@ -40,7 +40,7 @@ spec:
     - name: infra-grafana
       namespace: argocd
       source:
-        repoURL: https://github.com/<YOUR_GITHUB_USER>/devops-playground.git
+        repoURL: https://github.com/simonjhunt/demo-argocd.git
         targetRevision: HEAD
         path: infra/grafana
       destination:
@@ -49,7 +49,7 @@ spec:
     - name: infra-crossplane
       namespace: argocd
       source:
-        repoURL: https://github.com/<YOUR_GITHUB_USER>/devops-playground.git
+        repoURL: https://github.com/simonjhunt/demo-argocd.git
         targetRevision: HEAD
         path: infra/crossplane
       destination:
@@ -58,7 +58,7 @@ spec:
     - name: infra-redis-operator
       namespace: argocd
       source:
-        repoURL: https://github.com/<YOUR_GITHUB_USER>/devops-playground.git
+        repoURL: https://github.com/simonjhunt/demo-argocd.git
         targetRevision: HEAD
         path: infra/redis-operator
       destination:
@@ -67,7 +67,7 @@ spec:
     - name: demo-app
       namespace: argocd
       source:
-        repoURL: https://github.com/<YOUR_GITHUB_USER>/devops-playground.git
+        repoURL: https://github.com/simonjhunt/demo-argocd.git
         targetRevision: HEAD
         path: apps/demo-app
       destination:
