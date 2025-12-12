@@ -1,0 +1,2 @@
+resources:
+  - https://raw.githubusercontent.com/bitnami/charts/main/bitnami/redis-operator/templates/helmrelease.yaml

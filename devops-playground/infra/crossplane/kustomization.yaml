@@ -1,0 +1,4 @@
+resources:
+  - https://raw.githubusercontent.com/crossplane/crossplane/master/package/crds/crossplane.yaml
+  - provider-aws.yaml
+  - bucket.yaml

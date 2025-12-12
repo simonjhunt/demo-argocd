@@ -1,0 +1,2 @@
+resources:
+  - https://raw.githubusercontent.com/prometheus-community/helm-charts/main/charts/kube-prometheus-stack/templates/helmrelease.yaml

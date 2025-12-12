@@ -1,0 +1,75 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: devops-demo-root
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/<YOUR_GITHUB_USER>/devops-playground.git
+    targetRevision: HEAD
+    path: argocd
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+  applications:
+    - name: infra-loki
+      namespace: argocd
+      source:
+        repoURL: https://github.com/<YOUR_GITHUB_USER>/devops-playground.git
+        targetRevision: HEAD
+        path: infra/loki
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: monitoring
+    - name: infra-prometheus
+      namespace: argocd
+      source:
+        repoURL: https://github.com/<YOUR_GITHUB_USER>/devops-playground.git
+        targetRevision: HEAD
+        path: infra/prometheus
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: monitoring
+    - name: infra-grafana
+      namespace: argocd
+      source:
+        repoURL: https://github.com/<YOUR_GITHUB_USER>/devops-playground.git
+        targetRevision: HEAD
+        path: infra/grafana
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: monitoring
+    - name: infra-crossplane
+      namespace: argocd
+      source:
+        repoURL: https://github.com/<YOUR_GITHUB_USER>/devops-playground.git
+        targetRevision: HEAD
+        path: infra/crossplane
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: crossplane-system
+    - name: infra-redis-operator
+      namespace: argocd
+      source:
+        repoURL: https://github.com/<YOUR_GITHUB_USER>/devops-playground.git
+        targetRevision: HEAD
+        path: infra/redis-operator
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: operators
+    - name: demo-app
+      namespace: argocd
+      source:
+        repoURL: https://github.com/<YOUR_GITHUB_USER>/devops-playground.git
+        targetRevision: HEAD
+        path: apps/demo-app
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: demo

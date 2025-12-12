@@ -1,0 +1,4 @@
+resources:
+  - https://raw.githubusercontent.com/grafana/helm-charts/main/charts/grafana/templates/helmrelease.yaml
+patchesStrategicMerge:
+  - grafana-values.yaml

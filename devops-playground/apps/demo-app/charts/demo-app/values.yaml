@@ -1,0 +1,24 @@
+replicaCount: 1
+
+image:
+  repository: localhost:5000/demo-app   # local registry used by Tekton
+  tag: latest
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+
+ingress:
+  enabled: true
+  className: nginx
+  hosts:
+    - host: demo.local
+      paths:
+        - path: /
+          pathType: ImplementationSpecific
+
+env:
+  REDIS_ADDR: redis-master:6379
+  BUCKET_URL: ""   # will be filled by Crossplane bucket secret
+  APP_PORT: "8080"

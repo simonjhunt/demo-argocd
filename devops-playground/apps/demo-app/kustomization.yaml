@@ -1,0 +1,8 @@
+resources:
+  - ../charts/demo-app
+helmCharts:
+  - name: demo-app
+    version: 0.1.0
+    repo: ""               # empty because we use a local chart
+    releaseName: demo-app
+    valuesFile: values.yaml

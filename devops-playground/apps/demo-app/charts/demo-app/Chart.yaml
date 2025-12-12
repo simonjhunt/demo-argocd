@@ -1,0 +1,6 @@
+apiVersion: v2
+name: demo-app
+description: Tiny Go HTTP service that talks to Redis and reads a bucket URL.
+type: application
+version: 0.1.0
+appVersion: "1.0"
